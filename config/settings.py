@@ -76,7 +76,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'Master_pol.db',
+        'NAME': BASE_DIR / 'shop' / 'Master_pol.db',
     }
 }
 
