@@ -1,37 +1,28 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Мастер Пол</title>
-    <style>
-        body {
-            font-family: Segoe UI;
-            background-color: white;
-        }
-        .main-card {
-            border: 1px solid black;
-            width: 70%;
-            margin-bottom: 2%;
-            padding: 15px;
-            background-color: #F4E8D3;
-        }
-        .discount {
-            float: right;
-            font-size: 20px;
-        }
-    </style>
-</head>
-<body>
-    <h1>Мастер Пол</h1>
+{% extends "base.html" %}
+{% load static %}
 
-    {% for partner in partners %}
-        <div class="main-card">
-            <div class="discount">{{ partner.discount }}%</div>
-            <h2>{{ partner.partner_type.name }} | {{ partner.name }}</h2>
-            <div>{{ partner.director }}</div>
-            <div>{{ partner.phone }}</div>
-            <div>Рейтинг: {{ partner.rating }}</div>
-        </div>
-    {% endfor %}
-</body>
-</html>
+{% block heading %}Список партнёров{% endblock %}
+
+{% block content %}
+
+<a class="button" href="{% url 'partner_add' %}">
+    Добавить партнёра
+</a>
+
+{% for partner in partners %}
+    <a class="card" href="{% url 'partner_edit' partner.pk %}">
+
+        <img src="{% get_static_prefix %}TR-{{ partner.pk|stringformat:'03d' }}.png"
+             style="width: 120px; float: left; margin-right: 20px;">
+
+        <span class="discount">{{ partner.discount }}%</span>
+
+        <h2>{{ partner.partner_type.name }} | {{ partner.name }}</h2>
+        <p>{{ partner.director }}</p>
+        <p>+7 {{ partner.phone }}</p>
+        <p>Рейтинг: {{ partner.rating }}</p>
+
+    </a>
+{% endfor %}
+
+{% endblock %}

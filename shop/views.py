@@ -1,5 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
+from .forms import PartnerForm
 from .models import Partner
+from django.db import DatabaseError
 
 
 def home_view(request):
@@ -23,3 +25,17 @@ def home_view(request):
         partners.append(partner)
 
     return render(request, "index.html", {"partners": partners})
+def partner_form(request, pk=None):
+    partner = None
+    if pk is not None:
+        partner = get_object_or_404(Partner, pk=pk)
+
+    if request.method == "POST":
+        form = PartnerForm(request.POST, instance=partner)
+        if form.is_valid():
+            form.save()
+            return redirect("/")
+    else:
+        form = PartnerForm(instance=partner)
+
+    return render(request, "partner_form.html", {"form": form})

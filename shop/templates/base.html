@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Мастер Пол{% endblock %}</title>
+    <link rel="icon" href="{% static 'icon.ico' %}">
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: white;
+            margin: 20px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card {
+            display: block;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px solid black;
+            background: #F4E8D3;
+            color: black;
+            text-decoration: none;
+        }
+
+        .card:hover {
+            border-color: #67BA80;
+        }
+
+        .discount {
+            float: right;
+            font-size: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #67BA80;
+            color: black;
+            border: 1px solid #477f55;
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        form {
+            background: #F4E8D3;
+            padding: 20px;
+            max-width: 550px;
+        }
+
+        label {
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 7px;
+            box-sizing: border-box;
+            font: inherit;
+        }
+
+        .errorlist, .error {
+            color: #a00000;
+        }
+
+        .error {
+            border: 1px solid #a00000;
+            padding: 10px;
+            background: white;
+        }
+
+        .error b {
+            border: 1px solid;
+            border-radius: 50%;
+            padding: 0 6px;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <img src="{% static 'logo.png' %}" width="64" alt="Мастер Пол">
+        <h1>{% block heading %}Мастер Пол{% endblock %}</h1>
+    </header>
+
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

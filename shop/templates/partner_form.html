@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %} партнёра
+{% endblock %}
+
+{% block heading %}
+    {% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %} партнёра
+{% endblock %}
+
+{% block content %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="error" role="alert">
+                <b>!</b> Ошибка сохранения.
+                Исправьте ошибки, указанные ниже.
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="button">Сохранить</button>
+        <a class="button" href="/">Назад</a>
+    </form>
+
+{% endblock %}
