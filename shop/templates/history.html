@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}История продаж{% endblock %}
+{% block heading %}История продаж{% endblock %}
+
+{% block content %}
+
+<h2>{{ partner.name }}</h2>
+
+{% for sale in sales %}
+    <div class="card">
+        <h3>{{ sale.product.name }}</h3>
+        <p>Количество: {{ sale.quantity }}</p>
+        <p>Дата продажи: {{ sale.sale_date }}</p>
+    </div>
+{% empty %}
+    <p>Продаж пока нет.</p>
+{% endfor %}
+
+<a class="button" href="/">Назад</a>
+
+{% endblock %}
